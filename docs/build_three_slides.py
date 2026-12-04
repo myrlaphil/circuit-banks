@@ -39,6 +39,7 @@ HTML = """<!doctype html>
   header { display:flex; justify-content:space-between; align-items:center; gap:1em; }
   .kicker { color:var(--accent); font-weight:bold; font-size:.8em; letter-spacing:.08em; text-transform:uppercase; }
   h1 { margin:.1em 0 0; font-size:1.9em; line-height:1.15; }
+  .io { font-weight:900; text-decoration:underline; text-decoration-thickness:.09em; text-underline-offset:.14em; color:var(--accent); }
   .who { display:flex; align-items:center; gap:.7em; text-align:right; flex:none; }
   .who img { width:3.4em; height:3.4em; border-radius:50%%; object-fit:cover; object-position:top; border:2px solid var(--line); }
   .name { font-weight:bold; } .role { color:var(--soft); font-size:.8em; }
@@ -97,7 +98,7 @@ HTML = """<!doctype html>
 
 <!-- ============ SLIDE 1: INPUT ============ -->
 <section class="slide">
-  <header><div><div class="kicker">1 · What goes in</div><h1>A short settings file from the instructor</h1></div>__WHO__</header>
+  <header><div><div class="kicker">1 · What goes in</div><h1><u class="io">Input</u>: a short settings file from the instructor</h1></div>__WHO__</header>
   <div class="body two">
     <div class="card filecard">
       <h2>The input: one YAML text file <code>circuit-input.yaml</code></h2>
@@ -139,7 +140,7 @@ other (optional):
 
 <!-- ============ SLIDE 2: OUTPUT ============ -->
 <section class="slide">
-  <header><div><div class="kicker">2 · What comes out</div><h1>30 ready-to-use exam problems</h1></div>__WHO__</header>
+  <header><div><div class="kicker">2 · What comes out</div><h1><u class="io">Output</u>: 30 ready-to-use exam problems</h1></div>__WHO__</header>
   <div class="body two">
     <div class="card outcard">
       <div><h2>What a student sees (problem 1 of 30)</h2>The circuit shown is powered by a 20 V battery. Find the total current supplied by the battery.
