@@ -61,15 +61,27 @@ HTML = """<!doctype html>
   ul.opts { list-style:none; margin:.4em 0 0; padding:0; columns:2; }
   ul.opts li { padding:.15em 0; } ul.opts li.ok { color:var(--accent); font-weight:bold; }
   ul.plain { margin:.2em 0 0; padding-left:1.1em; } ul.plain li { margin:.35em 0; }
-  .steps { display:grid; grid-template-columns:repeat(5, 1fr); gap:.6vw; align-items:stretch; }
-  .step { border-radius:.7em; padding:.9em .9em 1em; border:1px solid var(--line); position:relative; }
-  .step { display:flex; flex-direction:column; justify-content:center; }
-  .step b { display:block; font-size:1.3em; margin-bottom:.5em; }
-  .step span { font-size:1.05em; }
-  .step .tag { display:block; margin-top:1em; font-size:.75em; font-weight:bold; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
-  .step:not(:last-child)::after { content:"\\2192"; position:absolute; right:-.62vw; top:50%%; transform:translate(50%%,-50%%); font-size:1.5em; font-weight:bold; z-index:1; }
+  .flow { grid-template-columns:2fr 1fr; }
+  .steps { display:grid; grid-template-rows:repeat(5, 1fr); gap:3.4vh; min-height:0; }
+  .step { border-radius:.7em; padding:.5em 1.1em; border:1px solid var(--line); position:relative;
+          display:grid; grid-template-columns:10em 1fr; align-items:center; gap:.9em; min-height:0; }
+  .step b { font-size:1.12em; }
+  .step span { font-size:.86em; line-height:1.3; }
+  .step:not(:last-child)::after { content:"\\2193"; position:absolute; left:50%%; bottom:-3.4vh; transform:translateX(-50%%);
+          font-size:1.7em; font-weight:bold; height:3.4vh; line-height:3.4vh; z-index:1; }
   .s-ai { background:var(--ai); } .s-code { background:var(--code); } .s-out { background:var(--out); }
-  .highlight { border-left:.3em solid var(--accent); padding:.7em 1.1em; font-size:1.18em; background:var(--card); border-radius:0 .7em .7em 0; }
+  .side { display:flex; flex-direction:column; gap:2.4vh; min-height:0; }
+  .highlight { flex:1; border-left:.3em solid var(--accent); padding:1em 1.3em; font-size:1.02em; background:var(--card);
+          border-radius:0 .7em .7em 0; display:flex; flex-direction:column; justify-content:center; }
+  .highlight b { color:var(--accent); font-size:.8em; letter-spacing:.08em; text-transform:uppercase; }
+  .highlight p { margin:.6em 0 0; }
+  .legend { flex-direction:column; gap:.5em !important; }
+  .filecard { display:flex; flex-direction:column; justify-content:center; }
+  pre { font-family:var(--mono); font-size:.8em; line-height:1.38; margin:0; padding:.9em 1.1em; background:rgba(0,0,0,.28);
+        border:1px solid var(--line); border-radius:.5em; overflow:hidden; }
+  html[data-theme="light"] pre { background:#FFFFFF; }
+  pre b { color:var(--accent); } pre .c { color:var(--soft); }
+  ul.sub { margin:.25em 0 0; padding-left:1.1em; font-size:.9em; } ul.sub li { margin:.18em 0; }
   .three { grid-template-rows:auto 1fr auto; grid-template-columns:1fr; gap:2.2vh; }
   .big { font-size:1.2em; display:flex; flex-direction:column; justify-content:center; }
   .legend { display:flex; gap:1.6em; font-size:.78em; color:var(--soft); }
@@ -83,27 +95,40 @@ HTML = """<!doctype html>
 
 <!-- ============ SLIDE 1: INPUT ============ -->
 <section class="slide">
-  <header><div><div class="kicker">1 · What goes in</div><h1>A short request from the teacher</h1></div>__WHO__</header>
+  <header><div><div class="kicker">1 · What goes in</div><h1>A short settings file from the instructor</h1></div>__WHO__</header>
   <div class="body two">
-    <div class="card big">
-      <p class="lead" style="margin-top:0">The teacher says <mark>what kind of problems</mark> they want. They do not write any problems or draw any circuits.</p>
-      <ul class="plain">
-        <li>It is one short text file.</li>
-        <li>It takes a few minutes to fill in.</li>
-        <li>The same request always gives the same set of problems.</li>
-      </ul>
+    <div class="card filecard">
+      <h2>The input: one YAML text file <code>circuit-input.yaml</code></h2>
+      <pre><span class="c"># the lines the instructor changes</span>
+context:
+  scenario_specifications:
+    - Ask for the total current from the battery.
+  n_scenarios: <b>30</b>
+
+bank:
+  question_type: <b>multiple_choice</b>
+
+other (optional):
+  resistor_range: <b>[1, 24]</b>    <span class="c"># ohms</span>
+  voltage_range:  <b>[6, 36]</b>    <span class="c"># volts</span>
+  min_resistors:  <b>5</b>
+  max_resistors:  <b>6</b>
+  reduction_steps: <b>3</b>         <span class="c"># difficulty</span>
+  seed: <b>0</b></pre>
+      <p class="note">Excerpt. The full file is about 50 lines of plain text and also holds the title, topic and formulas.</p>
     </div>
     <div class="card big" style="font-size:1.02em">
-      <h2>The request for this set</h2>
+      <h2>What those lines mean</h2>
       <table>
-        <tr><td>How many</td><td>30</td></tr>
-        <tr><td>What to ask</td><td>Find the total current from the battery</td></tr>
+        <tr><td>How many</td><td>30 problems</td></tr>
+        <tr><td>What to ask</td><td>The total current from the battery</td></tr>
         <tr><td>In each circuit</td><td>One battery and 5 or 6 resistors</td></tr>
         <tr><td>How hard</td><td>Every circuit takes exactly 3 steps to simplify</td></tr>
-        <tr><td>Allowed numbers</td><td>Resistors 1–24 Ω, battery <span style="white-space:nowrap">6–36 V</span></td></tr>
+        <tr><td>Allowed values</td><td>Resistors 1–24 Ω, battery <span style="white-space:nowrap">6–36 V</span></td></tr>
         <tr><td>Question style</td><td>Multiple choice</td></tr>
+        <tr><td>Seed</td><td>Same file and seed always give the same set</td></tr>
       </table>
-      <p class="note">Shown here in plain words. The real file lists the same things as settings.</p>
+      <p class="note">The instructor writes no problems and draws no circuits.</p>
     </div>
   </div>
 </section>
@@ -117,12 +142,17 @@ HTML = """<!doctype html>
         <ul class="opts"><li>(A) 0.54 A</li><li>(B) 17.14 A</li><li>(C) 5.00 A</li><li>(D) 15.43 A</li><li class="ok">(E) 10.00 A ✓</li></ul></div>
       <div class="fig"><img src="data:image/png;base64,__FIG__" alt="circuit for problem 1"></div>
     </div>
-    <div class="card big" style="font-size:1.08em">
+    <div class="card big" style="font-size:1em">
       <h2>Every problem comes with</h2>
       <ul class="plain">
         <li>A <mark>circuit drawing</mark>.</li>
         <li>The <mark>correct answer</mark>, worked out step by step.</li>
-        <li><mark>Wrong answers that come from real student mistakes</mark>, such as adding every resistor together.</li>
+        <li><mark>Wrong answers taken from common student mistakes</mark>:
+          <ul class="sub">
+            <li>adding all resistors as if they were in a single line</li>
+            <li>forgetting to flip the fraction for parallel resistors</li>
+            <li>giving the current in one branch, not the total</li>
+          </ul></li>
       </ul>
       <h2 style="margin-top:1em">The whole set</h2>
       <ul class="plain">
@@ -136,17 +166,19 @@ HTML = """<!doctype html>
 
 <!-- ============ SLIDE 3: WORKFLOW + HIGHLIGHT ============ -->
 <section class="slide">
-  <header><div><div class="kicker">3 · How it works</div><h1>From the request to the problem set</h1></div>__WHO__</header>
-  <div class="body three">
-    <div class="legend"><span><i style="background:var(--ai)"></i>AI</span><span><i style="background:var(--code)"></i>Fixed rules written as code (no AI)</span><span><i style="background:var(--out)"></i>Result</span></div>
+  <header><div><div class="kicker">3 · How it works</div><h1>From the settings file to the problem set</h1></div>__WHO__</header>
+  <div class="body flow">
     <div class="steps">
-      <div class="step s-ai"><b>1. Read the request</b><span>AI reads the teacher's request and fixes typos. That is all it does.</span><span class="tag">AI</span></div>
-      <div class="step s-code"><b>2. List the circuits</b><span>Code lists every possible circuit that fits. There are exactly 30.</span><span class="tag">Rules</span></div>
-      <div class="step s-code"><b>3. Check each one</b><span>Code solves each circuit and throws out any that is too easy, too hard, or a repeat.</span><span class="tag">Rules</span></div>
-      <div class="step s-code"><b>4. Build the problem</b><span>Code draws the circuit, writes the solution, and works out the wrong answers.</span><span class="tag">Rules</span></div>
-      <div class="step s-out"><b>5. Save the set</b><span>30 problems, ready for the exam builder and for printing.</span><span class="tag">Result</span></div>
+      <div class="step s-ai"><b>1. Read the request</b><span>AI reads the instructor's file and fixes typos or unclear wording. It never creates circuits, numbers or answers.</span></div>
+      <div class="step s-code"><b>2. List the circuits</b><span>Code lists every circuit layout with 5 or 6 resistors that takes exactly 3 steps to simplify. There are exactly 30. Each gets values from the allowed ranges.</span></div>
+      <div class="step s-code"><b>3. Check each one</b><span>Code solves every circuit and rejects any with values out of range, the wrong number of steps, or the same layout as one already kept.</span></div>
+      <div class="step s-code"><b>4. Build the problem</b><span>Code draws the circuit, writes the step-by-step solution, and works out the wrong answers from common student mistakes.</span></div>
+      <div class="step s-out"><b>5. Save the set</b><span>One file for the exam builder, plus a printable worksheet and a web page, each with an answer key.</span></div>
     </div>
-    <div class="highlight"><b>Highlight.</b> Every circuit, answer and drawing is made by fixed rules, not by AI, so the problems are always correct and the same request always gives the same set. All 30 problems use different circuits but take the same number of steps, so every student gets an equally hard exam.</div>
+    <div class="side">
+      <div class="legend"><span><i style="background:var(--ai)"></i>AI</span><span><i style="background:var(--code)"></i>Fixed rules written as code (no AI)</span><span><i style="background:var(--out)"></i>Result</span></div>
+      <div class="highlight"><b>Highlight</b><p>Every circuit, answer and drawing is made by fixed rules, not by AI, so the problems are always correct and the same request always gives the same set.</p><p>All 30 problems use different circuits but take the same number of steps, so every student gets an equally hard exam.</p></div>
+    </div>
   </div>
 </section>
 
