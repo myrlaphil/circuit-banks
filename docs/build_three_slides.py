@@ -142,27 +142,27 @@ other (optional):
   <header><div><div class="kicker">2 · What comes out</div><h1>30 ready-to-use exam problems</h1></div>__WHO__</header>
   <div class="body two">
     <div class="card outcard">
-      <div><h2>Problem 1 of 30</h2>The circuit shown is powered by a 20 V battery. Find the total current supplied by the battery.
-        <ul class="opts"><li>(A) 0.54 A</li><li>(B) 17.14 A</li><li>(C) 5.00 A</li><li>(D) 15.43 A</li><li class="ok">(E) 10.00 A ✓</li></ul></div>
+      <div><h2>What a student sees (problem 1 of 30)</h2>The circuit shown is powered by a 20 V battery. Find the total current supplied by the battery.
+        <ul class="opts"><li>(A) 0.54 A</li><li>(B) 17.14 A</li><li>(C) 5.00 A</li><li>(D) 15.43 A</li><li>(E) 10.00 A</li></ul></div>
       <div class="fig"><img src="data:image/png;base64,__FIG__" alt="circuit for problem 1"></div>
     </div>
-    <div class="card big" style="font-size:1em">
-      <h2>Every problem comes with</h2>
+    <div class="card big" style="font-size:.98em">
+      <h2>Each student gets</h2>
       <ul class="plain">
-        <li>A <mark>circuit drawing</mark>.</li>
-        <li>The <mark>correct answer</mark>, worked out step by step.</li>
-        <li><mark>Wrong answers taken from common student mistakes</mark>:
+        <li><mark>One of the 30 problems</mark>: a circuit drawing, the question and five choices.</li>
+        <li>A <mark>different circuit</mark> from their neighbour, but an <mark>equally hard</mark> one.</li>
+        <li>No answers and no solution.</li>
+      </ul>
+      <h2 style="margin-top:.9em">Only the instructor gets</h2>
+      <ul class="plain">
+        <li><mark>All 30 problems</mark> in one file for the exam builder, plus a printable worksheet.</li>
+        <li>The <mark>answer key</mark> with a step-by-step solution for every problem. Here: (E) 10.00 A.</li>
+        <li>The <mark>student mistake behind each wrong choice</mark>:
           <ul class="sub">
             <li>adding all resistors as if they were in a single line</li>
             <li>forgetting to flip the fraction for parallel resistors</li>
             <li>giving the current in one branch, not the total</li>
           </ul></li>
-      </ul>
-      <h2 style="margin-top:1em">The whole set</h2>
-      <ul class="plain">
-        <li>30 problems, each with a <mark>different circuit</mark>, all <mark>equally hard</mark>.</li>
-        <li>One file for the exam builder, plus a printable worksheet with an answer key.</li>
-        <li>Each student can get a different problem on the same exam.</li>
       </ul>
     </div>
   </div>
