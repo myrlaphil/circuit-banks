@@ -83,13 +83,14 @@
   <div class="body two">
     <div class="card filecard">
       <h2>The input: one YAML text file <code>circuit-input.yaml</code></h2>
-      <pre><span class="c"># the lines the instructor changes</span>
+      <pre><span class="c"># the ONLY lines the instructor changes</span>
 context:
   scenario_specifications:
     - Ask for the total current from the battery.
   n_scenarios: <b>30</b>
 
 bank:
+  bank_id: <b>PHY2-DC-SPRTC3-10292026</b>   <span class="c"># name of this set</span>
   question_type: <b>multiple_choice</b>
 
 other (optional):
@@ -99,7 +100,7 @@ other (optional):
   max_resistors:  <b>6</b>
   reduction_steps: <b>3</b>         <span class="c"># difficulty</span>
   seed: <b>0</b></pre>
-      <p class="note">Excerpt. The full file is about 50 lines of plain text and also holds the title, topic and formulas.</p>
+      <p class="note"><mark>Nothing else needs to change.</mark> The other 40 or so lines (topic description, formulas, author) are a fixed template for this kind of circuit problem and stay exactly as they are.</p>
     </div>
     <div class="card big" style="font-size:1.02em">
       <h2>What those lines mean</h2>
@@ -112,7 +113,7 @@ other (optional):
         <tr><td>Question style</td><td>Multiple choice</td></tr>
         <tr><td>Seed</td><td>Same file and seed always give the same set</td></tr>
       </table>
-      <p class="note">The instructor writes no problems and draws no circuits.</p>
+      <p class="note">These settings are all the input there is. The instructor writes no problems and draws no circuits.</p>
     </div>
   </div>
 </section>
