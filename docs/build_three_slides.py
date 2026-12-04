@@ -81,6 +81,8 @@ HTML = """<!doctype html>
         border:1px solid var(--line); border-radius:.5em; overflow:hidden; }
   html[data-theme="light"] pre { background:#FFFFFF; }
   pre b { color:var(--accent); } pre .c { color:var(--soft); }
+  .map td:first-child { width:56%%; } .map code { color:var(--accent); font-size:.8em; white-space:nowrap; }
+  .map td { padding:.36em 0; }
   ul.sub { margin:.25em 0 0; padding-left:1.1em; font-size:.9em; } ul.sub li { margin:.18em 0; }
   .three { grid-template-rows:auto 1fr auto; grid-template-columns:1fr; gap:2.2vh; }
   .big { font-size:1.2em; display:flex; flex-direction:column; justify-content:center; }
@@ -116,18 +118,19 @@ other (optional):
   max_resistors:  <b>6</b>
   reduction_steps: <b>3</b>         <span class="c"># difficulty</span>
   seed: <b>0</b></pre>
-      <p class="note"><mark>Nothing else needs to change.</mark> The other 40 or so lines (topic description, formulas, author) are a fixed template for this kind of circuit problem and stay exactly as they are.</p>
+      <p class="note"><mark>Nothing else needs to change.</mark> The rest of the file (topic description, formulas, author) is a fixed template for this kind of circuit problem and stays exactly as it is.</p>
     </div>
-    <div class="card big" style="font-size:1.02em">
-      <h2>What those lines mean</h2>
-      <table>
-        <tr><td>How many</td><td>30 problems</td></tr>
-        <tr><td>What to ask</td><td>The total current from the battery</td></tr>
-        <tr><td>In each circuit</td><td>One battery and 5 or 6 resistors</td></tr>
-        <tr><td>How hard</td><td>Every circuit takes exactly 3 steps to simplify</td></tr>
-        <tr><td>Allowed values</td><td>Resistors 1–24 Ω, battery <span style="white-space:nowrap">6–36 V</span></td></tr>
-        <tr><td>Question style</td><td>Multiple choice</td></tr>
-        <tr><td>Seed</td><td>Same file and seed always give the same set</td></tr>
+    <div class="card big" style="font-size:.92em">
+      <h2>What each line means</h2>
+      <table class="map">
+        <tr><td>How many <code>(n_scenarios)</code></td><td>30 problems</td></tr>
+        <tr><td>What to ask <code>(scenario_specifications)</code></td><td>The total current from the battery</td></tr>
+        <tr><td>Name of the set <code>(bank_id)</code></td><td>A label for this set of problems</td></tr>
+        <tr><td>Question style <code>(question_type)</code></td><td>Multiple choice</td></tr>
+        <tr><td>Allowed values <code>(resistor_range, voltage_range)</code></td><td>Resistors 1–24 Ω, battery <span style="white-space:nowrap">6–36 V</span></td></tr>
+        <tr><td>In each circuit <code>(min_resistors, max_resistors)</code></td><td>One battery and 5 or 6 resistors</td></tr>
+        <tr><td>How hard <code>(reduction_steps)</code></td><td>Every circuit takes exactly 3 steps to simplify</td></tr>
+        <tr><td>Repeatable <code>(seed)</code></td><td>Same file and seed always give the same set</td></tr>
       </table>
       <p class="note">These settings are all the input there is. The instructor writes no problems and draws no circuits.</p>
     </div>
